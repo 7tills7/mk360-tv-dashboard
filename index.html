@@ -1,429 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MK360 Pick Performance</title>
-    <style>
-        :root {
-            --bg-canvas: #141210;
-            --glass-bg: rgba(26, 25, 28, 0.58);
-            --glass-bg-hero: rgba(34, 32, 38, 0.66);
-            --glass-border: rgba(255, 255, 255, 0.11);
-            --glass-border-hero: rgba(255, 255, 255, 0.22);
-            --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            --text-primary: #f5f5f7;
-            --text-secondary: #a1a1aa;
-            --pill-bg: rgba(255, 255, 255, 0.08);
-            --pill-border: rgba(255, 255, 255, 0.12);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Ops & Pick Performance</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --panel: #131c2e;
+      --border: #24324d;
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-canvas);
-            background-image:
-                radial-gradient(circle at 12% 14%, rgba(217, 119, 6, 0.22), transparent 36%),
-                radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.20), transparent 38%),
-                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.14), transparent 48%),
-                radial-gradient(circle at 22% 88%, rgba(225, 29, 72, 0.18), transparent 38%),
-                radial-gradient(circle at 82% 86%, rgba(16, 185, 129, 0.18), transparent 38%);
-            color: var(--text-primary);
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-            height: 100vh;
-            width: 100vw;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            padding: 22px 30px;
-            gap: 18px;
-        }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
-        /* Top Frosted Glass Header */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 24px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-highlight), 0 12px 32px rgba(0, 0, 0, 0.35);
-            border-radius: 20px;
-            flex-shrink: 0;
-        }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
 
-        .brand-block {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-        .site-pill {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 22px;
-            letter-spacing: 1.5px;
-            padding: 8px 18px;
-            border-radius: 999px;
-        }
+    header .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
-        .header-titles h1 {
-            font-size: 36px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            line-height: 1.1;
-        }
+    .row-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .header-titles p {
-            color: var(--text-secondary);
-            font-size: 18px;
-            font-weight: 500;
-            margin-top: 3px;
-        }
+    .row-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
 
-        .status-pill {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--glass-border);
-            padding: 10px 20px;
-            border-radius: 999px;
-            font-size: 18px;
-            color: var(--text-secondary);
-        }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
 
-        .live-dot {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: #34d399;
-            box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
-            animation: pulse 2.2s infinite;
-        }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
 
-        .status-pill span#LastUpdated {
-            color: var(--text-primary);
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-        }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+    }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.9); }
-        }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
 
-        /* 3-Row Dashboard Layout */
-        .dashboard {
-            flex: 1;
-            display: grid;
-            grid-template-rows: 1fr 1.18fr 1fr;
-            gap: 18px;
-            min-height: 0;
-        }
+    .card-value {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
 
-        .row-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-        }
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-top: 4px;
+    }
 
-        .row-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        /* Glass Card Base */
-        .card {
-            position: relative;
-            background: var(--glass-bg);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-highlight), 0 16px 36px rgba(0, 0, 0, 0.38);
-            border-radius: 24px;
-            padding: 20px 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-        }
-
-        /* Ambient color orb behind glass surface */
-        .card::after {
-            content: '';
-            position: absolute;
-            width: 240px;
-            height: 240px;
-            bottom: -95px;
-            right: -55px;
-            border-radius: 50%;
-            background: var(--glow, rgba(148, 163, 184, 0.16));
-            filter: blur(42px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .card > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Stream Color Accents */
-        .stream-xdo {
-            --glow: rgba(245, 158, 11, 0.34);
-            --accent: #fbbf24;
-        }
-
-        .stream-str {
-            --glow: rgba(139, 92, 246, 0.34);
-            --accent: #c084fc;
-        }
-
-        .stream-rdc {
-            --glow: rgba(244, 63, 94, 0.32);
-            --accent: #fb7185;
-        }
-
-        .stream-wrap {
-            --glow: rgba(16, 185, 129, 0.32);
-            --accent: #34d399;
-        }
-
-        /* Center Summary Hero Cards */
-        .card.summary {
-            background: var(--glass-bg-hero);
-            border-color: var(--glass-border-hero);
-            --glow: rgba(56, 189, 248, 0.28);
-            --accent: #ffffff;
-        }
-
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .title {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            color: var(--text-primary);
-        }
-
-        .card.summary .title {
-            font-size: 22px;
-        }
-
-        .badge {
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--pill-bg);
-            border: 1px solid var(--pill-border);
-            color: var(--text-secondary);
-        }
-
-        .card.summary .badge {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.24);
-            color: #e2e8f0;
-        }
-
-        .value {
-            font-size: clamp(54px, 4.7vw, 82px);
-            font-weight: 700;
-            line-height: 1;
-            color: var(--accent, var(--text-primary));
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -1.5px;
-            margin: auto 0;
-        }
-
-        .card.summary .value {
-            font-size: clamp(66px, 5.7vw, 96px);
-            color: #ffffff;
-        }
-
-        .card-sub {
-            font-size: 15px;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-    </style>
+    .cph-value {
+      color: var(--ok);
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>Site Total &amp; Pick Performance</h1>
+    <div class="meta" id="last-updated">Live TV View • Auto-refresh ready</div>
+  </header>
 
-    <header class="header">
-        <div class="brand-block">
-            <div class="site-pill">MK360</div>
-            <div class="header-titles">
-                <h1>Pick Performance</h1>
-                <p id="todayDate"></p>
-            </div>
-        </div>
-        <div class="status-pill">
-            <div class="live-dot"></div>
-            <div>Last Updated: <span id="LastUpdated">--:--</span></div>
-        </div>
-    </header>
+  <!-- TOP ROW: Site Totals (x3) -->
+  <section class="row-section" aria-label="Site Totals">
+    <div class="row-label">Site Totals</div>
+    <div class="grid-3" id="site-totals-row"></div>
+  </section>
 
-    <main class="dashboard">
+  <!-- MIDDLE ROW: Pick Volumes (x4: XDO, RDC, WRAP, STR) -->
+  <section class="row-section" aria-label="Pick Volumes">
+    <div class="row-label">Pick Volumes (XDO • RDC • WRAP • STR)</div>
+    <div class="grid-4" id="pick-volumes-row"></div>
+  </section>
 
-        <!-- Row 1: Stream CPH -->
-        <div class="row-4">
-            <div class="card stream-xdo">
-                <div class="card-top">
-                    <div class="title">XDO</div>
-                    <div class="badge">CPH</div>
-                </div>
-                <div class="value" id="XDO_CPH"></div>
-                <div class="card-sub">Cases per hour</div>
-            </div>
+  <!-- BOTTOM ROW: Pick CPH (x4: XDO, RDC, WRAP, STR) -->
+  <section class="row-section" aria-label="Pick CPH">
+    <div class="row-label">Pick CPH (XDO • RDC • WRAP • STR)</div>
+    <div class="grid-4" id="pick-cph-row"></div>
+  </section>
 
-            <div class="card stream-str">
-                <div class="card-top">
-                    <div class="title">STR</div>
-                    <div class="badge">CPH</div>
-                </div>
-                <div class="value" id="STR_CPH"></div>
-                <div class="card-sub">Cases per hour</div>
-            </div>
+  <script>
+    // Canonical area order across both middle and bottom rows
+    const AREA_ORDER = ["XDO", "RDC", "WRAP", "STR"];
 
-            <div class="card stream-rdc">
-                <div class="card-top">
-                    <div class="title">RDC</div>
-                    <div class="badge">CPH</div>
-                </div>
-                <div class="value" id="RDC_CPH"></div>
-                <div class="card-sub">Cases per hour</div>
-            </div>
+    // Replace these sample figures with your live JSON/API data
+    const dashboardData = {
+      siteTotals: [
+        { id: "total-1", title: "Site Total Volume", value: "42,850", sub: "Units today" },
+        { id: "total-2", title: "Site Total Picked", value: "31,420", sub: "73.3% complete" },
+        { id: "total-3", title: "Site Overall CPH", value: "148.5", sub: "Target: 145.0" }
+      ],
+      pickVolumeByArea: {
+        XDO: { value: "8,920", sub: "XDO Pick Volume" },
+        RDC: { value: "12,340", sub: "RDC Pick Volume" },
+        WRAP: { value: "5,610", sub: "WRAP Pick Volume" },
+        STR: { value: "4,550", sub: "STR Pick Volume" }
+      },
+      pickCphByArea: {
+        XDO: { value: "154.2", sub: "XDO CPH" },
+        RDC: { value: "149.8", sub: "RDC CPH" },
+        WRAP: { value: "141.0", sub: "WRAP CPH" },
+        STR: { value: "146.5", sub: "STR CPH" }
+      }
+    };
 
-            <div class="card stream-wrap">
-                <div class="card-top">
-                    <div class="title">WRAP</div>
-                    <div class="badge">CPH</div>
-                </div>
-                <div class="value" id="Wrap_Cage_CPH"></div>
-                <div class="card-sub">Cases per hour</div>
-            </div>
-        </div>
+    function renderDashboard(data) {
+      const totalsEl = document.getElementById("site-totals-row");
+      const volumesEl = document.getElementById("pick-volumes-row");
+      const cphEl = document.getElementById("pick-cph-row");
 
-        <!-- Row 2: Site Summary Hero Row -->
-        <div class="row-3">
-            <div class="card summary">
-                <div class="card-top">
-                    <div class="title">Total Volume</div>
-                    <div class="badge">Cases</div>
-                </div>
-                <div class="value" id="Total_Volume"></div>
-                <div class="card-sub">Combined site picked volume</div>
-            </div>
+      totalsEl.innerHTML = data.siteTotals
+        .slice(0, 3)
+        .map(
+          (item) => `
+          <div class="card">
+            <div class="card-title">${item.title}</div>
+            <div class="card-value">${item.value}</div>
+            <div class="card-sub">${item.sub ?? ""}</div>
+          </div>
+        `
+        )
+        .join("");
 
-            <div class="card summary">
-                <div class="card-top">
-                    <div class="title">Total Hours</div>
-                    <div class="badge">Hours</div>
-                </div>
-                <div class="value" id="Total_Hours"></div>
-                <div class="card-sub">Logged operational hours</div>
-            </div>
+      volumesEl.innerHTML = AREA_ORDER.map((area) => {
+        const entry = data.pickVolumeByArea[area] ?? { value: "--", sub: "" };
+        return `
+          <div class="card">
+            <div class="card-title">${area} — Pick Volume</div>
+            <div class="card-value">${entry.value}</div>
+            <div class="card-sub">${entry.sub ?? ""}</div>
+          </div>
+        `;
+      }).join("");
 
-            <div class="card summary">
-                <div class="card-top">
-                    <div class="title">Site CPH</div>
-                    <div class="badge">Site Avg</div>
-                </div>
-                <div class="value" id="Site_CPH"></div>
-                <div class="card-sub">Overall site performance</div>
-            </div>
-        </div>
+      cphEl.innerHTML = AREA_ORDER.map((area) => {
+        const entry = data.pickCphByArea[area] ?? { value: "--", sub: "" };
+        return `
+          <div class="card">
+            <div class="card-title">${area} — Pick CPH</div>
+            <div class="card-value cph-value">${entry.value}</div>
+            <div class="card-sub">${entry.sub ?? ""}</div>
+          </div>
+        `;
+      }).join("");
 
-        <!-- Row 3: Stream Volumes -->
-        <div class="row-4">
-            <div class="card stream-xdo">
-                <div class="card-top">
-                    <div class="title">XDO Volume</div>
-                    <div class="badge">Cases</div>
-                </div>
-                <div class="value" id="XDO_Volume"></div>
-                <div class="card-sub">Picked volume</div>
-            </div>
+      document.getElementById("last-updated").textContent =
+        "Updated: " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
 
-            <div class="card stream-str">
-                <div class="card-top">
-                    <div class="title">STR Volume</div>
-                    <div class="badge">Cases</div>
-                </div>
-                <div class="value" id="STR_Volume"></div>
-                <div class="card-sub">Picked volume</div>
-            </div>
-
-            <div class="card stream-rdc">
-                <div class="card-top">
-                    <div class="title">RDC Volume</div>
-                    <div class="badge">Cases</div>
-                </div>
-                <div class="value" id="RDC_Volume"></div>
-                <div class="card-sub">Picked volume</div>
-            </div>
-
-            <div class="card stream-wrap">
-                <div class="card-top">
-                    <div class="title">Wrap Volume</div>
-                    <div class="badge">Cases</div>
-                </div>
-                <div class="value" id="Wrap_Cage_Volume"></div>
-                <div class="card-sub">Picked volume</div>
-            </div>
-        </div>
-
-    </main>
-
-    <script src="dashboard-data.js"></script>
-    <script>
-        if (typeof dashboardData !== "undefined") {
-            for (const key in dashboardData) {
-                const element = document.getElementById(key);
-                if (element) {
-                    let value = dashboardData[key];
-                    if (typeof value === "number") {
-                        value = value.toLocaleString("en-GB", {
-                            maximumFractionDigits: 1
-                        });
-                    }
-                    element.innerText = value;
-                }
-            }
-
-            if (dashboardData.LastUpdated) {
-                document.getElementById("LastUpdated").innerText = dashboardData.LastUpdated;
-            }
-        }
-
-        document.getElementById("todayDate").innerText = new Date().toLocaleDateString(
-            "en-GB",
-            {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            }
-        );
-    </script>
+    renderDashboard(dashboardData);
+  </script>
 </body>
 </html>
