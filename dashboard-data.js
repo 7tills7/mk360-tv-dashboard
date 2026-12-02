@@ -14,9 +14,9 @@ Total_Volume: 139903,
 Total_Hours: 3659,
 Site_CPH: 38.24,
 Wrap_Cage_Volume: 5510,
-Wrap_Cage_Hours: 67,
-Wrap_Cage_CPH: 82.15,
+Wrap_Cage_Hours: 68,
+Wrap_Cage_CPH: 81.03,
 FPP_Volume: 2734,
 FPP_Hours: 6,
 FPP_CPH: 497.09,
-LastUpdated: "02/12/2026 05:12"};
+LastUpdated: "02/12/2026 05:14"};
