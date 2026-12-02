@@ -12,11 +12,11 @@ Wrap_Pallet_Hours: 13,
 Wrap_Pallet_CPH: 1,
 Total_Volume: 94836,
 Total_Hours: 1059,
-Site_CPH: 90.19,
+Site_CPH: 89.59,
 Wrap_Cage_Volume: 5028,
 Wrap_Cage_Hours: 56,
 Wrap_Cage_CPH: 89.39,
 FPP_Volume: 536,
 FPP_Hours: 3,
 FPP_CPH: 214.4,
-LastUpdated: "02/12/2026 22:08"};
+LastUpdated: "02/12/2026 22:10"};
