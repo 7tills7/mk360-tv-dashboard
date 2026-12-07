@@ -26,12 +26,6 @@
 
         body {
             background-color: var(--bg-canvas);
-            background-image:
-                radial-gradient(circle at 12% 14%, rgba(217, 119, 6, 0.22), transparent 36%),
-                radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.20), transparent 38%),
-                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.14), transparent 48%),
-                radial-gradient(circle at 22% 88%, rgba(225, 29, 72, 0.18), transparent 38%),
-                radial-gradient(circle at 82% 86%, rgba(16, 185, 129, 0.18), transparent 38%);
             color: var(--text-primary);
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
             height: 100vh;
@@ -39,8 +33,42 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            padding: 22px 30px;
-            gap: 18px;
+            padding: 20px 28px;
+            gap: 16px;
+            position: relative;
+        }
+
+        /* Slow ambient background drift behind the frosted glass */
+        .ambient-layer {
+            position: fixed;
+            inset: -12%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle at 14% 16%, rgba(217, 119, 6, 0.22), transparent 36%),
+                radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.20), transparent 38%),
+                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.14), transparent 48%),
+                radial-gradient(circle at 22% 88%, rgba(225, 29, 72, 0.18), transparent 38%),
+                radial-gradient(circle at 82% 86%, rgba(16, 185, 129, 0.18), transparent 38%);
+            animation: ambientDrift 42s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes ambientDrift {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(-1.5%, 1.2%, 0) scale(1.03);
+            }
+            100% {
+                transform: translate3d(1.5%, -1%, 0) scale(1.02);
+            }
+        }
+
+        body > :not(.ambient-layer) {
+            position: relative;
+            z-index: 1;
         }
 
         /* Top Frosted Glass Header */
@@ -48,7 +76,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 24px;
+            padding: 12px 24px;
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -76,7 +104,7 @@
         }
 
         .header-titles h1 {
-            font-size: 36px;
+            font-size: 34px;
             font-weight: 700;
             letter-spacing: -0.5px;
             line-height: 1.1;
@@ -84,7 +112,7 @@
 
         .header-titles p {
             color: var(--text-secondary);
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 500;
             margin-top: 3px;
         }
@@ -97,8 +125,14 @@
             border: 1px solid var(--glass-border);
             padding: 10px 20px;
             border-radius: 999px;
-            font-size: 18px;
+            font-size: 17px;
             color: var(--text-secondary);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .status-pill.just-updated {
+            border-color: rgba(52, 211, 153, 0.55);
+            box-shadow: 0 0 22px rgba(52, 211, 153, 0.25);
         }
 
         .live-dot {
@@ -107,7 +141,7 @@
             border-radius: 50%;
             background: #34d399;
             box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
-            animation: pulse 2.2s infinite;
+            animation: gentleBreath 3.2s ease-in-out infinite;
         }
 
         .status-pill span#LastUpdated {
@@ -116,30 +150,36 @@
             font-variant-numeric: tabular-nums;
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.9); }
+        @keyframes gentleBreath {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.88);
+            }
         }
 
-        /* 3-Row Dashboard Layout: Top = Site Totals, Middle = Volumes, Bottom = CPH */
+        /* 3-Row Dashboard Layout: Top = Site Totals, Middle = Volumes + % of Total, Bottom = CPH */
         .dashboard {
             flex: 1;
             display: grid;
-            grid-template-rows: 1.18fr 1fr 1fr;
-            gap: 18px;
+            grid-template-rows: 1.05fr 1.25fr 1fr;
+            gap: 16px;
             min-height: 0;
         }
 
         .row-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            gap: 16px;
         }
 
         .row-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            gap: 16px;
         }
 
         /* Glass Card Base */
@@ -151,11 +191,20 @@
             border: 1px solid var(--glass-border);
             box-shadow: var(--glass-highlight), 0 16px 36px rgba(0, 0, 0, 0.38);
             border-radius: 24px;
-            padding: 20px 24px;
+            padding: 18px 22px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             overflow: hidden;
+            transition: border-color 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        /* Subtle highlight pulse when a card's value refreshes */
+        .card.updated {
+            border-color: var(--accent, rgba(255, 255, 255, 0.45));
+            box-shadow:
+                var(--glass-highlight),
+                0 0 28px color-mix(in srgb, var(--accent, #ffffff) 28%, transparent);
         }
 
         /* Ambient color orb behind glass surface */
@@ -171,6 +220,18 @@
             filter: blur(42px);
             pointer-events: none;
             z-index: 0;
+            animation: cardOrbPulse 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes cardOrbPulse {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translate3d(-12px, -10px, 0) scale(1.12);
+                opacity: 1;
+            }
         }
 
         .card > * {
@@ -204,7 +265,7 @@
             background: var(--glass-bg-hero);
             border-color: var(--glass-border-hero);
             --glow: rgba(56, 189, 248, 0.28);
-            --accent: #ffffff;
+            --accent: #38bdf8;
         }
 
         .card-top {
@@ -215,7 +276,7 @@
         }
 
         .title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
             letter-spacing: 0.8px;
             text-transform: uppercase;
@@ -223,19 +284,34 @@
         }
 
         .card.summary .title {
-            font-size: 22px;
+            font-size: 21px;
         }
 
         .badge {
             font-size: 14px;
             font-weight: 700;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             padding: 5px 12px;
             border-radius: 999px;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
             color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .pct-pill {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--accent, #ffffff);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
         .card.summary .badge {
@@ -245,28 +321,113 @@
         }
 
         .value {
-            font-size: clamp(54px, 4.7vw, 82px);
+            font-size: clamp(48px, 4.3vw, 74px);
             font-weight: 700;
             line-height: 1;
             color: var(--accent, var(--text-primary));
             font-variant-numeric: tabular-nums;
             letter-spacing: -1.5px;
             margin: auto 0;
+            transition: opacity 0.25s ease, transform 0.35s ease;
         }
 
         .card.summary .value {
-            font-size: clamp(66px, 5.7vw, 96px);
+            font-size: clamp(58px, 5vw, 86px);
             color: #ffffff;
         }
 
-        .card-sub {
-            font-size: 15px;
+        .value.value-pop {
+            transform: translateY(-3px);
+        }
+
+        .card-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
             color: var(--text-secondary);
             font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .card-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Glass Progress Bar with subtle periodic sheen */
+        .progress-track {
+            position: relative;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            position: relative;
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: var(--accent, #38bdf8);
+            box-shadow: 0 0 12px var(--accent, rgba(56, 189, 248, 0.5));
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.45),
+                transparent
+            );
+            animation: barSheen 12s ease-in-out infinite;
+        }
+
+        @keyframes barSheen {
+            0%, 78% {
+                left: -60%;
+            }
+            96%, 100% {
+                left: 120%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-layer,
+            .live-dot,
+            .card::after,
+            .progress-fill::after {
+                animation: none;
+            }
+            .progress-fill,
+            .card,
+            .value,
+            .status-pill {
+                transition: none;
+            }
         }
     </style>
 </head>
 <body>
+
+    <div class="ambient-layer" aria-hidden="true"></div>
 
     <header class="header">
         <div class="brand-block">
@@ -276,7 +437,7 @@
                 <p id="todayDate"></p>
             </div>
         </div>
-        <div class="status-pill">
+        <div class="status-pill" id="statusPill">
             <div class="live-dot"></div>
             <div>Last Updated: <span id="LastUpdated">--:--</span></div>
         </div>
@@ -314,42 +475,74 @@
             </div>
         </div>
 
-        <!-- Middle Row: Pick Volumes (x4) -> XDO, RDC, WRAP, STR -->
+        <!-- Middle Row: Pick Volumes vs Daily Allocation (x4) -> XDO, RDC, WRAP, STR -->
         <div class="row-4">
             <div class="card stream-xdo">
                 <div class="card-top">
                     <div class="title">XDO Volume</div>
-                    <div class="badge">Cases</div>
+                    <div class="pct-pill" id="XDO_Pct">--%</div>
                 </div>
                 <div class="value" id="XDO_Volume"></div>
-                <div class="card-sub">Picked volume</div>
+                <div class="card-bottom">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="XDO_Bar"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>Picked vs Total</span>
+                        <span id="XDO_Ratio">-- / --</span>
+                    </div>
+                </div>
             </div>
 
             <div class="card stream-rdc">
                 <div class="card-top">
                     <div class="title">RDC Volume</div>
-                    <div class="badge">Cases</div>
+                    <div class="pct-pill" id="RDC_Pct">--%</div>
                 </div>
                 <div class="value" id="RDC_Volume"></div>
-                <div class="card-sub">Picked volume</div>
+                <div class="card-bottom">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="RDC_Bar"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>Picked vs Total</span>
+                        <span id="RDC_Ratio">-- / --</span>
+                    </div>
+                </div>
             </div>
 
             <div class="card stream-wrap">
                 <div class="card-top">
                     <div class="title">Wrap Volume</div>
-                    <div class="badge">Cases</div>
+                    <div class="pct-pill" id="WRAP_Pct">--%</div>
                 </div>
                 <div class="value" id="Wrap_Cage_Volume"></div>
-                <div class="card-sub">Picked volume</div>
+                <div class="card-bottom">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="WRAP_Bar"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>Picked vs Total</span>
+                        <span id="WRAP_Ratio">-- / --</span>
+                    </div>
+                </div>
             </div>
 
             <div class="card stream-str">
                 <div class="card-top">
                     <div class="title">STR Volume</div>
-                    <div class="badge">Cases</div>
+                    <div class="pct-pill" id="STR_Pct">--%</div>
                 </div>
                 <div class="value" id="STR_Volume"></div>
-                <div class="card-sub">Picked volume</div>
+                <div class="card-bottom">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="STR_Bar"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>Picked vs Total</span>
+                        <span id="STR_Ratio">-- / --</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -396,22 +589,147 @@
 
     <script src="dashboard-data.js"></script>
     <script>
-        if (typeof dashboardData !== "undefined") {
-            for (const key in dashboardData) {
-                const element = document.getElementById(key);
-                if (element) {
-                    let value = dashboardData[key];
-                    if (typeof value === "number") {
-                        value = value.toLocaleString("en-GB", {
-                            maximumFractionDigits: 1
-                        });
-                    }
-                    element.innerText = value;
+        const STORAGE_KEY = "mk360_previous_dashboard_data";
+
+        function formatMetric(val) {
+            if (typeof val === "number" && !Number.isNaN(val)) {
+                return val.toLocaleString("en-GB", { maximumFractionDigits: 1 });
+            }
+            return val ?? "";
+        }
+
+        function animateNumber(element, targetNum, duration = 700) {
+            const decimals = Number.isInteger(targetNum) ? 0 : 1;
+            const startTime = performance.now();
+
+            function step(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = targetNum * eased;
+
+                element.innerText = current.toLocaleString("en-GB", {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: 1
+                });
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    element.innerText = targetNum.toLocaleString("en-GB", {
+                        maximumFractionDigits: 1
+                    });
                 }
             }
 
-            if (dashboardData.LastUpdated) {
-                document.getElementById("LastUpdated").innerText = dashboardData.LastUpdated;
+            requestAnimationFrame(step);
+        }
+
+        function highlightChangedCard(element, hasChanged) {
+            if (!element || !hasChanged) return;
+            const card = element.closest(".card");
+            element.classList.add("value-pop");
+            if (card) card.classList.add("updated");
+
+            setTimeout(() => {
+                element.classList.remove("value-pop");
+                if (card) card.classList.remove("updated");
+            }, 2400);
+        }
+
+        function updateStreamCompletion(prefix, volumeKey, totalKey, prevData) {
+            if (typeof dashboardData === "undefined") return;
+
+            const rawVol = Number(dashboardData[volumeKey]);
+            const rawTot = Number(dashboardData[totalKey]);
+
+            const pctEl = document.getElementById(`${prefix}_Pct`);
+            const barEl = document.getElementById(`${prefix}_Bar`);
+            const ratioEl = document.getElementById(`${prefix}_Ratio`);
+
+            if (!Number.isNaN(rawVol) && !Number.isNaN(rawTot) && rawTot > 0) {
+                const pct = (rawVol / rawTot) * 100;
+                const clampedWidth = Math.max(0, Math.min(pct, 100));
+
+                if (pctEl) {
+                    pctEl.innerText = `${pct.toLocaleString("en-GB", {
+                        minimumFractionDigits: 1,
+                        maximumFractionDigits: 1
+                    })}%`;
+                }
+                if (barEl) {
+                    requestAnimationFrame(() => {
+                        barEl.style.width = `${clampedWidth}%`;
+                    });
+                }
+                if (ratioEl) {
+                    ratioEl.innerText = `${formatMetric(rawVol)} / ${formatMetric(rawTot)}`;
+                }
+
+                const prevVol = prevData ? Number(prevData[volumeKey]) : NaN;
+                const prevTot = prevData ? Number(prevData[totalKey]) : NaN;
+                const volElement = document.getElementById(volumeKey);
+                if (volElement && prevData && (prevVol !== rawVol || prevTot !== rawTot)) {
+                    highlightChangedCard(volElement, true);
+                }
+            } else {
+                if (pctEl) pctEl.innerText = "--%";
+                if (barEl) barEl.style.width = "0%";
+                if (ratioEl) {
+                    ratioEl.innerText = `${!Number.isNaN(rawVol) ? formatMetric(rawVol) : "--"} / ${!Number.isNaN(rawTot) && rawTot > 0 ? formatMetric(rawTot) : "--"}`;
+                }
+            }
+        }
+
+        if (typeof dashboardData !== "undefined") {
+            let prevData = null;
+            try {
+                const saved = sessionStorage.getItem(STORAGE_KEY);
+                if (saved) prevData = JSON.parse(saved);
+            } catch (e) {
+                prevData = null;
+            }
+
+            let anyDataChanged = false;
+
+            for (const key in dashboardData) {
+                const element = document.getElementById(key);
+                if (element) {
+                    const newVal = dashboardData[key];
+                    const oldVal = prevData ? prevData[key] : undefined;
+                    const changed = prevData !== null && oldVal !== newVal;
+
+                    if (changed) anyDataChanged = true;
+
+                    if (typeof newVal === "number" && !Number.isNaN(newVal)) {
+                        animateNumber(element, newVal, changed ? 900 : 650);
+                    } else {
+                        element.innerText = formatMetric(newVal);
+                    }
+
+                    highlightChangedCard(element, changed);
+                }
+            }
+
+            const lastUpdatedEl = document.getElementById("LastUpdated");
+            const statusPill = document.getElementById("statusPill");
+            if (dashboardData.LastUpdated && lastUpdatedEl) {
+                lastUpdatedEl.innerText = dashboardData.LastUpdated;
+                if (anyDataChanged && statusPill) {
+                    statusPill.classList.add("just-updated");
+                    setTimeout(() => statusPill.classList.remove("just-updated"), 2600);
+                }
+            }
+
+            updateStreamCompletion("XDO", "XDO_Volume", "XDO_Total", prevData);
+            updateStreamCompletion("RDC", "RDC_Volume", "RDC_Total", prevData);
+            updateStreamCompletion("WRAP", "Wrap_Cage_Volume", "WRAP_Total", prevData);
+            updateStreamCompletion("STR", "STR_Volume", "STR_Total", prevData);
+
+            try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(dashboardData));
+            } catch (e) {
+                // Ignore storage quota or private mode issues
             }
         }
 
