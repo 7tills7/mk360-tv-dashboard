@@ -803,7 +803,7 @@
         function updateSiteTotalProgress(prevData) {
             if (typeof dashboardData === "undefined") return;
 
-            const totalKeys = ["XDO_Total", "RDC_Total", "WRAP_Total", "STR_Total"];
+            const totalKeys = ["XDO_TOTAL", "RDC_TOTAL", "WRAP_TOTAL", "STR_TOTAL"];
             const hasAnyStreamTotal = totalKeys.some((k) => {
                 const v = Number(dashboardData[k]);
                 return !Number.isNaN(v) && v > 0;
