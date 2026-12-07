@@ -33,8 +33,8 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            padding: 20px 28px;
-            gap: 16px;
+            padding: 18px 28px;
+            gap: 14px;
             position: relative;
         }
 
@@ -76,7 +76,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 24px;
+            padding: 11px 22px;
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -89,7 +89,7 @@
         .brand-block {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
         }
 
         .site-pill {
@@ -97,14 +97,14 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
             font-weight: 800;
-            font-size: 22px;
+            font-size: 20px;
             letter-spacing: 1.5px;
-            padding: 8px 18px;
+            padding: 7px 16px;
             border-radius: 999px;
         }
 
         .header-titles h1 {
-            font-size: 34px;
+            font-size: 32px;
             font-weight: 700;
             letter-spacing: -0.5px;
             line-height: 1.1;
@@ -112,9 +112,9 @@
 
         .header-titles p {
             color: var(--text-secondary);
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 500;
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         .status-pill {
@@ -123,9 +123,9 @@
             gap: 12px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--glass-border);
-            padding: 10px 20px;
+            padding: 9px 18px;
             border-radius: 999px;
-            font-size: 17px;
+            font-size: 16px;
             color: var(--text-secondary);
             transition: border-color 0.4s ease, box-shadow 0.4s ease;
         }
@@ -161,25 +161,125 @@
             }
         }
 
+        /* Site-Wide Total Volume Progress Strip */
+        .site-progress-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 22px;
+            background: var(--glass-bg-hero);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-hero);
+            box-shadow: var(--glass-highlight), 0 10px 26px rgba(0, 0, 0, 0.32);
+            border-radius: 18px;
+            flex-shrink: 0;
+            transition: border-color 0.6s ease, box-shadow 0.6s ease;
+            --accent: #38bdf8;
+        }
+
+        .site-progress-banner.updated {
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: var(--glass-highlight), 0 0 24px rgba(56, 189, 248, 0.28);
+        }
+
+        .site-progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .site-progress-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .site-progress-stats {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .site-progress-ratio {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .site-progress-pct {
+            font-size: 17px;
+            font-weight: 800;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .site-progress-track {
+            position: relative;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .site-progress-fill {
+            position: relative;
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .site-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.45),
+                transparent
+            );
+            animation: barSheen 12s ease-in-out infinite;
+        }
+
         /* 3-Row Dashboard Layout: Top = Site Totals, Middle = Volumes + % of Total, Bottom = CPH */
         .dashboard {
             flex: 1;
             display: grid;
             grid-template-rows: 1.05fr 1.25fr 1fr;
-            gap: 16px;
+            gap: 14px;
             min-height: 0;
         }
 
         .row-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            gap: 14px;
         }
 
         .row-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
+            gap: 14px;
         }
 
         /* Glass Card Base */
@@ -191,7 +291,7 @@
             border: 1px solid var(--glass-border);
             box-shadow: var(--glass-highlight), 0 16px 36px rgba(0, 0, 0, 0.38);
             border-radius: 24px;
-            padding: 18px 22px;
+            padding: 16px 22px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -276,7 +376,7 @@
         }
 
         .title {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 700;
             letter-spacing: 0.8px;
             text-transform: uppercase;
@@ -284,15 +384,15 @@
         }
 
         .card.summary .title {
-            font-size: 21px;
+            font-size: 20px;
         }
 
         .badge {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.6px;
             text-transform: uppercase;
-            padding: 5px 12px;
+            padding: 4px 12px;
             border-radius: 999px;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
@@ -302,10 +402,10 @@
         }
 
         .pct-pill {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
             letter-spacing: 0.4px;
-            padding: 5px 12px;
+            padding: 4px 12px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.09);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -321,7 +421,7 @@
         }
 
         .value {
-            font-size: clamp(48px, 4.3vw, 74px);
+            font-size: clamp(46px, 4.1vw, 70px);
             font-weight: 700;
             line-height: 1;
             color: var(--accent, var(--text-primary));
@@ -332,7 +432,7 @@
         }
 
         .card.summary .value {
-            font-size: clamp(58px, 5vw, 86px);
+            font-size: clamp(54px, 4.7vw, 80px);
             color: #ffffff;
         }
 
@@ -343,21 +443,21 @@
         .card-bottom {
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 6px;
         }
 
         .card-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-secondary);
             font-weight: 500;
             font-variant-numeric: tabular-nums;
         }
 
         .card-sub {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-secondary);
             font-weight: 500;
         }
@@ -413,13 +513,16 @@
             .ambient-layer,
             .live-dot,
             .card::after,
-            .progress-fill::after {
+            .progress-fill::after,
+            .site-progress-fill::after {
                 animation: none;
             }
             .progress-fill,
+            .site-progress-fill,
             .card,
             .value,
-            .status-pill {
+            .status-pill,
+            .site-progress-banner {
                 transition: none;
             }
         }
@@ -442,6 +545,22 @@
             <div>Last Updated: <span id="LastUpdated">--:--</span></div>
         </div>
     </header>
+
+    <!-- Site-Wide Total Volume Progress Strip -->
+    <section class="site-progress-banner" id="siteProgressBanner" aria-label="Total Volume Progress">
+        <div class="site-progress-top">
+            <div class="site-progress-label">
+                <span>Total Volume Progress</span>
+            </div>
+            <div class="site-progress-stats">
+                <span class="site-progress-ratio" id="Site_Volume_Ratio">-- / --</span>
+                <span class="site-progress-pct" id="Site_Volume_Pct">--%</span>
+            </div>
+        </div>
+        <div class="site-progress-track">
+            <div class="site-progress-fill" id="Site_Volume_Bar"></div>
+        </div>
+    </section>
 
     <main class="dashboard">
 
@@ -681,6 +800,66 @@
             }
         }
 
+        function updateSiteTotalProgress(prevData) {
+            if (typeof dashboardData === "undefined") return;
+
+            const totalKeys = ["XDO_Total", "RDC_Total", "WRAP_Total", "STR_Total"];
+            const hasAnyStreamTotal = totalKeys.some((k) => {
+                const v = Number(dashboardData[k]);
+                return !Number.isNaN(v) && v > 0;
+            });
+
+            const combinedAllocation = totalKeys.reduce((sum, k) => {
+                const v = Number(dashboardData[k]);
+                return sum + (!Number.isNaN(v) && v > 0 ? v : 0);
+            }, 0);
+
+            const rawTotalVol = Number(dashboardData.Total_Volume);
+            const pctEl = document.getElementById("Site_Volume_Pct");
+            const barEl = document.getElementById("Site_Volume_Bar");
+            const ratioEl = document.getElementById("Site_Volume_Ratio");
+            const bannerEl = document.getElementById("siteProgressBanner");
+
+            if (!Number.isNaN(rawTotalVol) && hasAnyStreamTotal && combinedAllocation > 0) {
+                const pct = (rawTotalVol / combinedAllocation) * 100;
+                const clampedWidth = Math.max(0, Math.min(pct, 100));
+
+                if (pctEl) {
+                    pctEl.innerText = `${pct.toLocaleString("en-GB", {
+                        minimumFractionDigits: 1,
+                        maximumFractionDigits: 1
+                    })}%`;
+                }
+                if (barEl) {
+                    requestAnimationFrame(() => {
+                        barEl.style.width = `${clampedWidth}%`;
+                    });
+                }
+                if (ratioEl) {
+                    ratioEl.innerText = `${formatMetric(rawTotalVol)} / ${formatMetric(combinedAllocation)} cases`;
+                }
+
+                if (prevData && bannerEl) {
+                    const prevTotalVol = Number(prevData.Total_Volume);
+                    const prevAllocation = totalKeys.reduce((sum, k) => {
+                        const v = Number(prevData[k]);
+                        return sum + (!Number.isNaN(v) && v > 0 ? v : 0);
+                    }, 0);
+
+                    if (prevTotalVol !== rawTotalVol || prevAllocation !== combinedAllocation) {
+                        bannerEl.classList.add("updated");
+                        setTimeout(() => bannerEl.classList.remove("updated"), 2400);
+                    }
+                }
+            } else {
+                if (pctEl) pctEl.innerText = "--%";
+                if (barEl) barEl.style.width = "0%";
+                if (ratioEl) {
+                    ratioEl.innerText = `${!Number.isNaN(rawTotalVol) ? formatMetric(rawTotalVol) : "--"} / -- cases`;
+                }
+            }
+        }
+
         if (typeof dashboardData !== "undefined") {
             let prevData = null;
             try {
@@ -721,10 +900,11 @@
                 }
             }
 
-            updateStreamCompletion("XDO", "XDO_Volume", "XDO_TOTAL", prevData);
-            updateStreamCompletion("RDC", "RDC_Volume", "RDC_TOTAL", prevData);
-            updateStreamCompletion("WRAP", "Wrap_Cage_Volume", "WRAP_TOTAL", prevData);
-            updateStreamCompletion("STR", "STR_Volume", "STR_TOTAL", prevData);
+            updateSiteTotalProgress(prevData);
+            updateStreamCompletion("XDO", "XDO_Volume", "XDO_Total", prevData);
+            updateStreamCompletion("RDC", "RDC_Volume", "RDC_Total", prevData);
+            updateStreamCompletion("WRAP", "Wrap_Cage_Volume", "WRAP_Total", prevData);
+            updateStreamCompletion("STR", "STR_Volume", "STR_Total", prevData);
 
             try {
                 sessionStorage.setItem(STORAGE_KEY, JSON.stringify(dashboardData));
