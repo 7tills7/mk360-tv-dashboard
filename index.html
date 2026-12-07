@@ -721,10 +721,10 @@
                 }
             }
 
-            updateStreamCompletion("XDO", "XDO_Volume", "XDO_Total", prevData);
-            updateStreamCompletion("RDC", "RDC_Volume", "RDC_Total", prevData);
-            updateStreamCompletion("WRAP", "Wrap_Cage_Volume", "WRAP_Total", prevData);
-            updateStreamCompletion("STR", "STR_Volume", "STR_Total", prevData);
+            updateStreamCompletion("XDO", "XDO_Volume", "XDO_TOTAL", prevData);
+            updateStreamCompletion("RDC", "RDC_Volume", "RDC_TOTAL", prevData);
+            updateStreamCompletion("WRAP", "Wrap_Cage_Volume", "WRAP_TOTAL", prevData);
+            updateStreamCompletion("STR", "STR_Volume", "STR_TOTAL", prevData);
 
             try {
                 sessionStorage.setItem(STORAGE_KEY, JSON.stringify(dashboardData));
