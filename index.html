@@ -166,13 +166,13 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            padding: 12px 22px;
+            padding: 18px 28px;
             background: var(--glass-bg-hero);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border-hero);
             box-shadow: var(--glass-highlight), 0 10px 26px rgba(0, 0, 0, 0.32);
-            border-radius: 18px;
+            border-radius: 22px;
             flex-shrink: 0;
             transition: border-color 0.6s ease, box-shadow 0.6s ease;
             --accent: #38bdf8;
@@ -215,19 +215,19 @@
         }
 
         .site-progress-pct {
-            font-size: 17px;
-            font-weight: 800;
+            font-size: 28px;
+            font-weight: 900;
             color: #38bdf8;
             background: rgba(56, 189, 248, 0.14);
             border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 3px 12px;
+            padding: 6px 18px;
             border-radius: 999px;
         }
 
         .site-progress-track {
             position: relative;
             width: 100%;
-            height: 10px;
+            height: 18px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.09);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -265,7 +265,7 @@
         .dashboard {
             flex: 1;
             display: grid;
-            grid-template-rows: 1.05fr 1.25fr 1fr;
+            grid-template-rows: 0.9fr 1.15fr 0.85fr;
             gap: 14px;
             min-height: 0;
         }
@@ -402,8 +402,10 @@
         }
 
         .pct-pill {
-            font-size: 15px;
-            font-weight: 800;
+            font-size: 20px;
+            font-weight: 900;
+            min-width: 85px;
+            text-align: center;
             letter-spacing: 0.4px;
             padding: 4px 12px;
             border-radius: 999px;
