@@ -6,6 +6,7 @@
     <title>MK360 Pick Performance</title>
     <style>
         :root {
+            --tv-scale: 1.4;
             --bg-canvas: #141210;
             --glass-bg: rgba(26, 25, 28, 0.58);
             --glass-bg-hero: rgba(34, 32, 38, 0.66);
@@ -25,6 +26,7 @@
         }
 
         body {
+            zoom: var(--tv-scale);
             background-color: var(--bg-canvas);
             color: var(--text-primary);
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
