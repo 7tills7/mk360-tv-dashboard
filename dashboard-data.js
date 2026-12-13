@@ -1,6 +1,6 @@
-const dashboardData = {XDO_Volume: 15916,
-XDO_Hours: 143,
-XDO_CPH: 111.3,
+const dashboardData = {XDO_Volume: 21732,
+XDO_Hours: 200,
+XDO_CPH: 108.66,
 STR_Volume: 0,
 STR_Hours: 0,
 STR_CPH: 0,
@@ -23,4 +23,4 @@ XDO_TOTAL: 72014,
 RDC_TOTAL: 9651,
 STR_TOTAL: 26570,
 WRAP_TOTAL: 0,
-LastUpdated: "13/12/2026 10:07"};
+LastUpdated: "13/12/2026 10:09"};
