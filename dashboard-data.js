@@ -1,7 +1,7 @@
 const dashboardData = {XDO_Volume: 70392,
 XDO_Hours: 694,
-XDO_CPH: 102.7,
-STR_Volume: 9669,
+XDO_CPH: 101.5,
+STR_Volume: 12993,
 STR_Hours: 102,
 STR_CPH: 94.79,
 RDC_Volume: 9541,
@@ -23,4 +23,4 @@ XDO_TOTAL: 82002,
 RDC_TOTAL: 9651,
 STR_TOTAL: 34668,
 WRAP_TOTAL: 0,
-LastUpdated: "13/12/2026 23:33"};
+LastUpdated: "13/12/2026 23:35"};
