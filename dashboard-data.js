@@ -1,6 +1,6 @@
 const dashboardData = {XDO_Volume: 73176,
 XDO_Hours: 722,
-XDO_CPH: 103.5,
+XDO_CPH: 101.42,
 STR_Volume: 17037,
 STR_Hours: 188,
 STR_CPH: 90.62,
