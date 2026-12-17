@@ -17,10 +17,10 @@ Wrap_Cage_Volume: 0,
 Wrap_Cage_Hours: 0,
 Wrap_Cage_CPH: 0,
 FPP_Volume: 354,
-FPP_Hours: 0,
-FPP_CPH: 0,
+FPP_Hours: 1,
+FPP_CPH: 708,
 XDO_TOTAL: 98924,
 RDC_TOTAL: 17660,
 STR_TOTAL: 47499,
 WRAP_TOTAL: 0,
-LastUpdated: "17/12/2026 17:14"};
+LastUpdated: "17/12/2026 17:16"};
